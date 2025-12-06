@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "domain": "health",
+    "question": {
+      "en": "What should I do if I have a fever?",
+      "hi": "मुझे बुखार है तो क्या करूँ?"
+    },
+    "answer": {
+      "en": "Drink water, rest, and visit a doctor if fever lasts more than 2 days.",
+      "hi": "पानी पिएं, आराम करें, और यदि बुखार 2 दिन से अधिक रहे तो डॉक्टर के पास जाएँ।"
+    }
+  }
+]

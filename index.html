@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>VisionX – Login & Assistant</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
+</head>
+
+<body>
+
+<!-- ====================================== -->
+<!--            LOGIN / SIGNUP              -->
+<!-- ====================================== -->
+<div id="loginScreen" class="vx-login-container">
+
+  <div class="vx-login-card">
+
+    <div class="vx-login-logo">
+      <span class="material-icons">support_agent</span>
+    </div>
+
+    <h2 class="vx-login-title">Welcome to VisionX</h2>
+    <p class="vx-login-subtitle">Sign in to continue</p>
+
+    <!-- Tabs: Sign In / Sign Up -->
+    <div class="vx-login-tabs">
+      <button type="button" id="tabSignIn" class="active">Sign In</button>
+      <button type="button" id="tabSignUp">Sign Up</button>
+    </div>
+
+    <form id="signinForm" class="vx-login-form">
+      <!-- Name (only for Sign Up) -->
+      <div class="vx-input-group" id="nameGroup" style="display:none;">
+        <label>Name</label>
+        <input type="text" id="signupName" placeholder="Your name" />
+      </div>
+
+      <div class="vx-input-group">
+        <label>Email</label>
+        <input type="email" id="loginEmail" placeholder="Enter your email" required />
+      </div>
+
+      <div class="vx-input-group">
+        <label>Password</label>
+        <div class="vx-password-wrapper">
+          <input type="password" id="loginPassword" placeholder="Enter your password" required />
+          <span class="material-icons vx-eye" id="togglePassword">visibility</span>
+        </div>
+      </div>
+
+      <!-- Confirm password (only for Sign Up) -->
+      <div class="vx-input-group" id="confirmGroup" style="display:none;">
+        <label>Confirm password</label>
+        <input type="password" id="signupConfirm" placeholder="Re-enter your password" />
+      </div>
+
+      <div class="vx-remember-row">
+        <label class="vx-remember-label">
+          <input type="checkbox" id="rememberMe" />
+          <span>Remember me</span>
+        </label>
+      </div>
+
+      <button type="submit" class="vx-btn" id="loginSubmitBtn">Sign In</button>
+
+      <div class="vx-or-row">
+        <span></span>
+        <p>OR</p>
+        <span></span>
+      </div>
+
+      <!-- Google login (demo) -->
+      <button type="button" class="vx-google-btn" id="googleLoginBtn">
+        <span class="material-icons">login</span>
+        <span>Continue with Google</span>
+      </button>
+    </form>
+
+  </div>
+</div>
+
+
+<!-- ====================================== -->
+<!--         MAIN VISIONX APP (HIDDEN)      -->
+<!-- ====================================== -->
+<div id="visionApp" style="display:none;">
+  <div class="vx-app">
+
+    <!-- HEADER -->
+    <header class="vx-header">
+      <div class="vx-brand">
+        <div class="vx-brand-icon">
+          <span class="material-icons">support_agent</span>
+        </div>
+        <div class="vx-brand-text">
+          <div class="vx-brand-title">VisionX – ग्रामीण सहायक</div>
+          <div class="vx-brand-subtitle">
+            Simple AI help for health, farming & government schemes.
+          </div>
+        </div>
+      </div>
+
+      <div class="vx-header-right">
+        <button id="videoCallBtn" class="vx-video-btn">
+          <span class="material-icons">video_call</span>
+          <span class="vx-video-label">Video Help</span>
+        </button>
+
+        <span id="networkStatusText" class="vx-net-text">Checking...</span>
+        <span class="material-icons vx-status-icon" id="networkStatusIcon">wifi</span>
+      </div>
+    </header>
+
+    <!-- MAIN UI (your entire VisionX interface) -->
+    <main class="vx-main">
+
+      <!-- HERO -->
+      <section class="vx-hero">
+        <div>
+          <h1 class="vx-hero-title">VisionX – ग्रामीण सहायक</h1>
+          <p class="vx-hero-subtitle">
+            Ask questions about crops, schemes, health & more in simple language.
+          </p>
+        </div>
+        <div class="vx-status-pill">
+          <span class="vx-dot-online"></span>
+          <span id="heroStatusText">Online</span>
+        </div>
+      </section>
+
+      <!-- CHAT CARD -->
+      <section class="vx-main-card">
+        <h2 class="vx-section-heading">
+          <span class="material-icons">chat_bubble_outline</span>
+          <span>Ask a question</span>
+        </h2>
+
+        <div id="chatContainer" class="vx-chat-container"></div>
+
+        <form id="chatForm" class="vx-input-row">
+          <div class="vx-select-group">
+            <select id="languageSelect" class="vx-select">
+              <option value="auto">🌐 Auto language</option>
+              <option value="en-IN">English</option>
+              <option value="hi-IN">Hindi / हिंदी</option>
+              <option value="mr-IN">Marathi / मराठी</option>
+              <option value="kn-IN">Kannada / ಕನ್ನಡ</option>
+              <option value="te-IN">Telugu / తెలుగు</option>
+              <option value="ta-IN">Tamil / தமிழ்</option>
+            </select>
+
+            <select id="sectorSelect" class="vx-select">
+              <option value="auto">All topics</option>
+              <option value="farming">Farming</option>
+              <option value="health">Health</option>
+              <option value="schemes">Govt schemes</option>
+              <option value="education">Education</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <button type="button" id="micBtn" class="vx-mic-btn">
+            <span class="material-icons" id="micIcon">mic</span>
+          </button>
+
+          <input id="userInput" class="vx-input" type="text" placeholder="Type your question here..." />
+
+          <button type="submit" class="vx-send-btn">
+            <span class="material-icons">send</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- HELPFUL INFORMATION -->
+      <section class="vx-help-card">
+        <div class="vx-help-header">
+          <span class="material-icons">lightbulb</span>
+          <span>Helpful information</span>
+        </div>
+
+        <div class="vx-help-tabs">
+          <button class="vx-help-tab active" data-tab="faqs" id="tabFaqs">
+            <span class="material-icons">help_outline</span>
+            <span>FAQs</span>
+          </button>
+          <button class="vx-help-tab" data-tab="schemes" id="tabSchemes">
+            <span class="material-icons">account_balance</span>
+            <span>Schemes</span>
+          </button>
+        </div>
+
+        <div class="vx-help-body" id="helpContent">
+          <p class="vx-help-empty">Loading helpful information…</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="vx-footer">
+      <button id="clearHistoryBtn" class="vx-footer-btn">
+        <span class="material-icons">delete_outline</span>
+        Clear history
+      </button>
+    </footer>
+
+  </div>
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>

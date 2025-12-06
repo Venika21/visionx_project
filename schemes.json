@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "category": "farmer",
+    "name": {
+      "en": "PM Kisan Yojana",
+      "hi": "पीएम किसान योजना"
+    },
+    "description": {
+      "en": "Provides support to farmers.",
+      "hi": "किसानों को आर्थिक सहायता देती है।"
+    }
+  }
+]

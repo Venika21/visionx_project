@@ -1,0 +1,685 @@
+/* ===========================
+   GLOBAL / SHARED STYLES
+=========================== */
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top left, #1e293b, #020617);
+  color: #e5e7eb;
+  min-height: 100vh;
+}
+
+/* We’ll center either the login screen or the app */
+#visionApp,
+#loginScreen {
+  width: 100%;
+}
+
+/* App wrapper */
+.vx-app {
+  width: 100%;
+  max-width: 960px;
+  padding: 16px;
+  box-sizing: border-box;
+  margin: 0 auto;
+}
+
+/* ===========================
+   LOGIN SCREEN
+=========================== */
+
+.vx-login-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at top left, #1e293b, #020617);
+}
+
+.vx-login-card {
+  width: 100%;
+  max-width: 360px;
+  background: rgba(15, 23, 42, 0.97);
+  border-radius: 20px;
+  padding: 20px 22px 18px;
+  box-shadow: 0 24px 80px rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(59, 130, 246, 0.5);
+}
+
+.vx-login-logo {
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 30%, #22c55e, #15803d);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 18px rgba(34, 197, 94, 0.8);
+  margin-bottom: 10px;
+}
+
+.vx-login-logo .material-icons {
+  font-size: 30px;
+}
+
+.vx-login-title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.vx-login-subtitle {
+  margin: 4px 0 14px;
+  font-size: 0.85rem;
+  color: #9ca3af;
+}
+
+.vx-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vx-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.8rem;
+}
+
+.vx-input-group label {
+  color: #cbd5f5;
+}
+
+.vx-input-group input {
+  border-radius: 999px;
+  border: 1px solid #4b5563;
+  background: rgba(15, 23, 42, 0.95);
+  color: #e5e7eb;
+  padding: 8px 12px;
+  font-size: 0.86rem;
+  outline: none;
+}
+
+.vx-input-group input:focus {
+  border-color: #22c55e;
+  box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.4);
+}
+
+.vx-password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.vx-password-wrapper input {
+  width: 100%;
+  padding-right: 36px;
+}
+
+.vx-eye {
+  position: absolute;
+  right: 10px;
+  cursor: pointer;
+  font-size: 18px;
+  color: #9ca3af;
+}
+
+.vx-eye:hover {
+  color: #e5e7eb;
+}
+
+.vx-btn {
+  margin-top: 4px;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 12px;
+  background: linear-gradient(135deg, #22c55e, #22d3ee);
+  color: #020617;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+}
+
+/* ===========================
+   HEADER
+=========================== */
+
+.vx-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 8px;
+}
+
+/* Brand */
+.vx-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.vx-brand-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 30%, #22c55e, #15803d);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 14px rgba(34, 197, 94, 0.75);
+}
+
+.vx-brand-icon .material-icons {
+  font-size: 22px;
+}
+
+.vx-brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.vx-brand-title {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.vx-brand-subtitle {
+  font-size: 0.78rem;
+  color: #9ca3af;
+}
+
+/* Right controls */
+.vx-header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8rem;
+}
+
+.vx-video-btn {
+  border: none;
+  background: rgba(37, 99, 235, 0.6);
+  color: #e5e7eb;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+}
+
+.vx-video-btn:hover {
+  background: rgba(59, 130, 246, 0.9);
+}
+
+.vx-net-text {
+  color: #c7d2fe;
+}
+
+.vx-status-icon {
+  font-size: 18px;
+}
+
+/* MAIN */
+.vx-main {
+  margin-top: 8px;
+}
+
+/* HERO */
+.vx-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #022c22, #020617);
+  border-radius: 16px;
+  padding: 12px 16px;
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  margin-bottom: 12px;
+}
+
+.vx-hero-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.vx-hero-subtitle {
+  margin: 2px 0 0;
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+.vx-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(22, 163, 74, 0.2);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.78rem;
+  color: #bbf7d0;
+  border: 1px solid rgba(22, 163, 74, 0.8);
+}
+
+.vx-dot-online {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #22c55e;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
+}
+
+/* CHAT CARD */
+.vx-main-card {
+  margin-top: 10px;
+  background: rgba(15, 23, 42, 0.95);
+  border-radius: 18px;
+  box-shadow: 0 24px 80px rgba(15, 23, 42, 0.9);
+  padding: 14px 16px 12px;
+  border: 1px solid rgba(30, 64, 175, 0.6);
+}
+
+.vx-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  margin: 0 0 8px;
+}
+
+.vx-section-heading .material-icons {
+  font-size: 18px;
+}
+
+/* Chat container */
+.vx-chat-container {
+  max-height: 380px;
+  overflow-y: auto;
+  padding-right: 4px;
+  margin-bottom: 10px;
+}
+
+.vx-chat-container::-webkit-scrollbar {
+  width: 6px;
+}
+.vx-chat-container::-webkit-scrollbar-thumb {
+  background: #4b5563;
+  border-radius: 999px;
+}
+
+/* Messages */
+.message {
+  max-width: 85%;
+  margin-bottom: 10px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(6px) scale(0.98);
+  animation: bubbleIn 0.2s forwards ease-out;
+}
+
+.message.user {
+  margin-left: auto;
+  background: linear-gradient(135deg, #22c55e, #22d3ee);
+  color: #020617;
+  border-bottom-right-radius: 4px;
+}
+
+.message.bot {
+  background: rgba(15, 23, 42, 0.98);
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  border-bottom-left-radius: 4px;
+}
+
+.message-content {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* Typing indicator */
+.typing-indicator {
+  display: inline-flex;
+  gap: 4px;
+  padding: 2px 0;
+}
+
+.typing-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #94a3b8;
+  animation: typing 1s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.15s; }
+.typing-dot:nth-child(3) { animation-delay: 0.3s; }
+
+/* Input row */
+.vx-input-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.vx-input,
+.vx-select {
+  border-radius: 999px;
+  border: 1px solid #4b5563;
+  background: rgba(15, 23, 42, 0.95);
+  color: #e5e7eb;
+  padding: 7px 11px;
+  font-size: 0.88rem;
+  outline: none;
+}
+
+.vx-input {
+  flex: 1;
+}
+
+.vx-input:focus,
+.vx-select:focus {
+  border-color: #22c55e;
+  box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.4);
+}
+
+.vx-send-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 7px 11px;
+  background: linear-gradient(135deg, #22c55e, #22d3ee);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Mic button */
+.vx-select-group {
+  display: flex;
+  gap: 6px;
+}
+
+.vx-mic-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 7px 9px;
+  background: rgba(37, 99, 235, 0.15);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 4px;
+}
+
+.vx-mic-btn .material-icons {
+  font-size: 20px;
+  color: #90cdf4;
+}
+
+.vx-mic-btn.listening {
+  background: rgba(220, 38, 38, 0.18);
+  box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.55);
+  animation: micPulse 1s infinite ease-in-out;
+}
+
+/* HELPFUL INFORMATION */
+.vx-help-card {
+  margin-top: 14px;
+  background: rgba(15, 23, 42, 0.95);
+  border-radius: 18px;
+  border: 1px solid rgba(22, 163, 74, 0.7);
+  padding: 10px 14px 12px;
+}
+
+.vx-help-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #bbf7d0;
+  margin-bottom: 10px;
+}
+
+.vx-help-header .material-icons {
+  font-size: 18px;
+}
+
+/* Tabs */
+.vx-help-tabs {
+  display: inline-flex;
+  background: rgba(15, 23, 42, 0.98);
+  border-radius: 999px;
+  padding: 3px;
+  margin-bottom: 8px;
+  border: 1px solid rgba(30, 64, 175, 0.7);
+}
+
+.vx-help-tab {
+  border: none;
+  background: transparent;
+  color: #e5e7eb;
+  font-size: 0.78rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.vx-help-tab .material-icons {
+  font-size: 16px;
+}
+
+.vx-help-tab.active {
+  background: linear-gradient(135deg, #22c55e, #15803d);
+  color: #020617;
+  opacity: 1;
+}
+
+/* Help content */
+.vx-help-body {
+  margin-top: 2px;
+  font-size: 0.8rem;
+}
+
+.vx-help-item {
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed rgba(55, 65, 81, 0.9);
+}
+
+.vx-help-item:last-child {
+  border-bottom: none;
+}
+
+.vx-help-q {
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.vx-help-a {
+  color: #9ca3af;
+}
+
+.vx-help-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(8, 47, 73, 0.9);
+  color: #38bdf8;
+  margin-left: 4px;
+}
+
+.vx-help-empty {
+  color: #9ca3af;
+  font-style: italic;
+}
+
+/* FOOTER */
+.vx-footer {
+  margin-top: 10px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.vx-footer-btn {
+  border: none;
+  background: transparent;
+  color: #9ca3af;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 999px;
+}
+
+.vx-footer-btn:hover {
+  background: rgba(31, 41, 55, 0.8);
+}
+
+/* ANIMATIONS */
+@keyframes bubbleIn {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes typing {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+  30% { transform: translateY(-3px); opacity: 1; }
+}
+
+@keyframes micPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+}
+
+/* MOBILE */
+@media (max-width: 640px) {
+  .vx-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .vx-header-right {
+    align-self: stretch;
+    justify-content: space-between;
+  }
+
+  .vx-chat-container {
+    max-height: 280px;
+  }
+
+  .vx-video-label {
+    display: none;
+  }
+
+  .vx-select-group {
+    flex-direction: column;
+  }
+
+  .vx-login-card {
+    margin: 0 10px;
+  }
+}
+/* ===== Login tabs (Sign In / Sign Up) ===== */
+.vx-login-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.vx-login-tabs button {
+  flex: 1;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.7);
+  background: transparent;
+  color: #e5e7eb;
+  font-size: 0.86rem;
+  padding: 6px 10px;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.vx-login-tabs button.active {
+  background: linear-gradient(135deg, #22c55e, #22d3ee);
+  color: #020617;
+  opacity: 1;
+  border-color: transparent;
+}
+
+/* Remember row */
+.vx-remember-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 2px;
+  margin-bottom: 6px;
+}
+
+.vx-remember-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: #cbd5f5;
+}
+
+.vx-remember-label input {
+  accent-color: #22c55e;
+}
+
+/* OR separator */
+.vx-or-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+
+.vx-or-row span {
+  flex: 1;
+  height: 1px;
+  background: rgba(55, 65, 81, 0.8);
+}
+
+/* Google button (demo) */
+.vx-google-btn {
+  width: 100%;
+  border-radius: 999px;
+  border: 1px solid rgba(156, 163, 175, 0.9);
+  background: #f9fafb;
+  color: #111827;
+  padding: 7px 10px;
+  font-size: 0.86rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.vx-google-btn .material-icons {
+  font-size: 18px;
+}
+
+.vx-google-btn:hover {
+  background: #e5e7eb;
+}
